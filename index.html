@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Fidget Clicker Generator</title>
+<link rel="icon" href="D.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="hell">
+  
+  <div id="vorschau">
+    <div id="ansichtButtons">
+      <button id="btnBasis" class="aktiv">Basis: AN</button>
+      <button id="btnTasten" class="aktiv">Tasten: AN</button>
+      <button id="btnModus">Dark Mode</button>
+      <button id="btnHome" title="Ansicht zurücksetzen">⌂ Home</button>
+      <button id="btnRender">Ansicht: CAD</button>
+    </div>
+    <button id="btnDruecken">Drücken</button>
+    <canvas id="klickerCanvas"></canvas>
+    
+    <a id="dalleBadge" href="https://printables.com" target="_blank" rel="noopener noreferrer">
+      <img src="D.png" alt="DALLE Logo">
+      <span>Entwickelt von <strong>DALLE.</strong></span>
+    </a>
+    <div id="lizenzHinweis">Nur für den privaten 3D-Druck · Das Veröffentlichen oder Hochladen generierter Modelle ist nicht gestattet.</div>
+  </div>
+
+
+  <div id="menue">
+  <h1>FIDGET CLICKER</h1>  
+       <p>Reihen: <span id="reihenText">1</span></p>
+    <input type="range" id="reihenRegler" min="1" max="5" value="1">
+
+    <p>In einer Reihe: <span id="spaltenText">2</span></p>
+    <input type="range" id="spaltenRegler" min="1" max="5" value="2">
+
+    <p>Ecken abrunden: <span id="eckenText">3</span> mm</p>
+    <input type="range" id="eckenRegler" min="0" max="3" value="3">
+
+    <p>Basishöhe: <span id="hoeheText">12</span> mm</p>
+    <input type="range" id="hoeheRegler" min="12" max="25" value="12">
+           <div style="margin-top: 15px;">
+      <label>Schlüsselanhänger-Öse <input type="checkbox" id="oeseCheck"></label>
+      <div id="oeseOptionen" style="display: none; margin-top: 8px; padding-left: 8px; border-left: 2px solid #888;">
+        <p>Öse abrunden: <span id="oeseFaseText">0.6</span> mm</p>
+        <input type="range" id="oeseFaseRegler" min="0" max="1.2" step="0.2" value="0.6">
+      </div>
+    </div>
+
+  
+<div id="farbenBox">
+<label>Basis: <input type="color" id="farbeBasis" value="#c95200"></label>
+<label>Tasten: <input type="color" id="farbeTasten" value="#ffffff"></label>
+</div>
+    <div id="exportBox">
+      <button id="btnExportBasis">Basis (STL)</button>
+      <button id="btnExportTasten">Tasten (STL)</button>
+    </div>
+
+  </div>
+    
+  <script src="script.js"></script>
+  </body>
+</html>
