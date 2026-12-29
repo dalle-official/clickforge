@@ -30,6 +30,19 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
+#inspiriertHinweis {
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
+#inspiriertHinweis a {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
 
 button.aktiv {
   background: white;
