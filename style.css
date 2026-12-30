@@ -183,8 +183,8 @@ body.hell #dalleBadge {
 }
 #lizenzHinweis {
   position: absolute;
-  bottom: 14px;
-  left: 50%;
+  bottom: 18px;
+  left: 64%;
   transform: translateX(-50%);
   font-size: 11px;
   color: rgba(255, 255, 255, 0.6);
@@ -204,11 +204,12 @@ body.hell #lizenzHinweis {
 #inspiriertHinweis {
   position: absolute;
   bottom: 14px;
-  left: 225px;
+  left: 222px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1;
   text-decoration: none;
   color: #e0e0e0;
   background: rgba(30, 30, 36, 0.85);
@@ -227,6 +228,7 @@ body.hell #lizenzHinweis {
   height: 22px;
   border-radius: 50%;
   object-fit: cover;
+  display: block;
 }
 
 #inspiriertHinweis:hover {
