@@ -204,25 +204,39 @@ body.hell #lizenzHinweis {
 #inspiriertHinweis {
   position: absolute;
   bottom: 14px;
-  left: 195px;
-  max-width: 260px;
-  font-size: 11px;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.7);
-  background: rgba(0, 0, 0, 0.25);
-  padding: 6px 10px;
-  border-radius: 10px;
+  left: 225px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  text-decoration: none;
+  color: #e0e0e0;
+  background: rgba(30, 30, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   margin: 0;
+  white-space: nowrap;
   z-index: 5;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#inspiriertHinweis img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#inspiriertHinweis:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
 body.hell #inspiriertHinweis {
-  color: rgba(20, 30, 45, 0.75);
-  background: rgba(255, 255, 255, 0.7);
-}
-
-#inspiriertHinweis a {
-  color: inherit;
-  font-weight: bold;
-  text-decoration: underline;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
