@@ -197,3 +197,28 @@ body.hell #lizenzHinweis {
   background: rgba(255, 255, 255, 0.6);
 }
 
+#inspiriertHinweis {
+  position: absolute;
+  bottom: 14px;
+  left: 195px;
+  max-width: 260px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin: 0;
+  z-index: 5;
+}
+
+body.hell #inspiriertHinweis {
+  color: rgba(20, 30, 45, 0.75);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+#inspiriertHinweis a {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+}
