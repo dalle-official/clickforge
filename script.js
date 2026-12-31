@@ -475,7 +475,7 @@ document.getElementById('btnExportBasis').addEventListener('click', () => {
       addQuad(dreiecke,
         [oDeckel[i].x, oDeckel[i].z, zOeseUnten],
         [oDeckel[j].x, oDeckel[j].z, zOeseUnten],
-        [oLoch[j].x, oLoch[j].z, zOeseUnten],
+        [oLoch[j].x, o<button id="btnSprache">🌐 EN</button>Loch[j].z, zOeseUnten],
         [oLoch[i].x, oLoch[i].z, zOeseUnten]
       );
     }
@@ -536,66 +536,7 @@ document.getElementById('btnExportTasten').addEventListener('click', () => {
   ladeStlHerunter(`fidget-tasten-${reihen}x${spalten}.stl`, dreiecke);
 });
 
-let aktuelleSprache = 'de';
 
-const texte = {
-  de: {
-    spracheBtn: '🌐 EN',
-    basisAn: 'Basis: AN',
-    basisAus: 'Basis: AUS',
-    tastenAn: 'Tasten: AN',
-    tastenAus: 'Tasten: AUS',
-    darkMode: 'Dark Mode',
-    lightMode: 'Light Mode',
-    home: '⌂ Home',
-    ansichtCad: 'Ansicht: CAD',
-    ansichtRender: 'Ansicht: Render',
-    druecken: 'Drücken',
-    loslassen: 'Loslassen',
-    dalleBadge: 'Entwickelt von <strong>DALLE.</strong>',
-    inspiriert: 'Inspiriert von <strong>NANOHUMANO LABS</strong>',
-    lizenz: 'Nur für den privaten 3D-Druck · Das Veröffentlichen oder Hochladen generierter Modelle ist nicht gestattet.',
-    basisBtn: 'Basis (STL)',
-    tastenBtn: 'Tasten (STL)',
-    labels: {
-      reihenRegler: 'Reihen:',
-      spaltenRegler: 'Tasten pro Reihe:',
-      rundungRegler: 'Abrundung:',
-      hoeheRegler: 'Basis-Höhe:',
-      schluesselbundCheck: 'Schlüsselanhänger-Öse',
-      basisFarbe: 'Basis-Farbe:',
-      tastenFarbe: 'Tasten-Farbe:'
-    }
-  },
-  en: {
-    spracheBtn: '🌐 DE',
-    basisAn: 'Base: ON',
-    basisAus: 'Base: OFF',
-    tastenAn: 'Keys: ON',
-    tastenAus: 'Keys: OFF',
-    darkMode: 'Dark Mode',
-    lightMode: 'Light Mode',
-    home: '⌂ Home',
-    ansichtCad: 'View: CAD',
-    ansichtRender: 'View: Render',
-    druecken: 'Press',
-    loslassen: 'Release',
-    dalleBadge: 'Developed by <strong>DALLE.</strong>',
-    inspiriert: 'Inspired by <strong>NANOHUMANO LABS</strong>',
-    lizenz: 'For private 3D printing only · Publishing or uploading generated models is not permitted.',
-    basisBtn: 'Base (STL)',
-    tastenBtn: 'Keys (STL)',
-    labels: {
-      reihenRegler: 'Rows:',
-      spaltenRegler: 'Keys per row:',
-      rundungRegler: 'Corner radius:',
-      hoeheRegler: 'Base height:',
-      schluesselbundCheck: 'Keychain loop',
-      basisFarbe: 'Base color:',
-      tastenFarbe: 'Keycap color:'
-    }
-  }
-};
 
 let aktuelleSprache = 'de';
 
