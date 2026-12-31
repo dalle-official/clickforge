@@ -536,3 +536,107 @@ document.getElementById('btnExportTasten').addEventListener('click', () => {
   ladeStlHerunter(`fidget-tasten-${reihen}x${spalten}.stl`, dreiecke);
 });
 
+let aktuelleSprache = 'de';
+
+const texte = {
+  de: {
+    spracheBtn: '🌐 EN',
+    basisAn: 'Basis: AN',
+    basisAus: 'Basis: AUS',
+    tastenAn: 'Tasten: AN',
+    tastenAus: 'Tasten: AUS',
+    darkMode: 'Dark Mode',
+    lightMode: 'Light Mode',
+    home: '⌂ Home',
+    ansichtCad: 'Ansicht: CAD',
+    ansichtRender: 'Ansicht: Render',
+    druecken: 'Drücken',
+    loslassen: 'Loslassen',
+    dalleBadge: 'Entwickelt von <strong>DALLE.</strong>',
+    inspiriert: 'Inspiriert von <strong>NANOHUMANO LABS</strong>',
+    lizenz: 'Nur für den privaten 3D-Druck · Das Veröffentlichen oder Hochladen generierter Modelle ist nicht gestattet.',
+    basisBtn: 'Basis (STL)',
+    tastenBtn: 'Tasten (STL)',
+    labels: {
+      reihenRegler: 'Reihen:',
+      spaltenRegler: 'Tasten pro Reihe:',
+      rundungRegler: 'Abrundung:',
+      hoeheRegler: 'Basis-Höhe:',
+      schluesselbundCheck: 'Schlüsselanhänger-Öse',
+      basisFarbe: 'Basis-Farbe:',
+      tastenFarbe: 'Tasten-Farbe:'
+    }
+  },
+  en: {
+    spracheBtn: '🌐 DE',
+    basisAn: 'Base: ON',
+    basisAus: 'Base: OFF',
+    tastenAn: 'Keys: ON',
+    tastenAus: 'Keys: OFF',
+    darkMode: 'Dark Mode',
+    lightMode: 'Light Mode',
+    home: '⌂ Home',
+    ansichtCad: 'View: CAD',
+    ansichtRender: 'View: Render',
+    druecken: 'Press',
+    loslassen: 'Release',
+    dalleBadge: 'Developed by <strong>DALLE.</strong>',
+    inspiriert: 'Inspired by <strong>NANOHUMANO LABS</strong>',
+    lizenz: 'For private 3D printing only · Publishing or uploading generated models is not permitted.',
+    basisBtn: 'Base (STL)',
+    tastenBtn: 'Keys (STL)',
+    labels: {
+      reihenRegler: 'Rows:',
+      spaltenRegler: 'Keys per row:',
+      rundungRegler: 'Corner radius:',
+      hoeheRegler: 'Base height:',
+      schluesselbundCheck: 'Keychain loop',
+      basisFarbe: 'Base color:',
+      tastenFarbe: 'Keycap color:'
+    }
+  }
+};
+
+function wendeSpracheAn() {
+  const t = texte[aktuelleSprache];
+  document.documentElement.lang = aktuelleSprache;
+  document.getElementById('btnSprache').textContent = t.spracheBtn;
+  document.getElementById('btnBasis').textContent = basisSichtbar ? t.basisAn : t.basisAus;
+  document.getElementById('btnTasten').textContent = tastenSichtbar ? t.tastenAn : t.tastenAus;
+  document.getElementById('btnModus').textContent = document.body.classList.contains('hell') ? t.darkMode : t.lightMode;
+  document.getElementById('btnHome').textContent = t.home;
+  document.getElementById('btnRender').textContent = renderAnsicht ? t.ansichtRender : t.ansichtCad;
+  const btnDruecken = document.getElementById('btnDruecken');
+  if (btnDruecken) btnDruecken.textContent = t.druecken;
+  document.querySelector('#dalleBadge span').innerHTML = t.dalleBadge;
+  document.querySelector('#inspiriertHinweis span').innerHTML = t.inspiriert;
+  document.getElementById('lizenzHinweis').textContent = t.lizenz;
+  document.getElementById('btnExportBasis').textContent = t.basisBtn;
+  document.getElementById('btnExportTasten').textContent = t.tastenBtn;
+
+  Object.entries(t.labels).forEach(([id, text]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const label = el.closest('label') || document.querySelector(`label[for="${id}"]`) || el.parentElement;
+    if (label) {
+      for (const node of label.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+          node.textContent = text + ' ';
+          break;
+        }
+      }
+    }
+  });
+}
+
+document.getElementById('btnSprache').addEventListener('click', () => {
+  aktuelleSprache = aktuelleSprache === 'de' ? 'en' : 'de';
+  wendeSpracheAn();
+});
+
+['btnBasis', 'btnTasten', 'btnModus', 'btnRender'].forEach(id => {
+  const btn = document.getElementById(id);
+  if (btn) btn.addEventListener('click', () => setTimeout(wendeSpracheAn, 0));
+});
+
+wendeSpracheAn();
