@@ -475,7 +475,7 @@ document.getElementById('btnExportBasis').addEventListener('click', () => {
       addQuad(dreiecke,
         [oDeckel[i].x, oDeckel[i].z, zOeseUnten],
         [oDeckel[j].x, oDeckel[j].z, zOeseUnten],
-        [oLoch[j].x, o<button id="btnSprache">🌐 EN</button>Loch[j].z, zOeseUnten],
+        [oLoch[j].x, oLoch[j].z, zOeseUnten],
         [oLoch[i].x, oLoch[i].z, zOeseUnten]
       );
     }
