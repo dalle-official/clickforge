@@ -597,46 +597,145 @@ const texte = {
   }
 };
 
+let aktuelleSprache = 'de';
+
+const texte = {
+  de: {
+    spracheBtn: '🌐 EN',
+    basisAn: 'Basis: AN',
+    basisAus: 'Basis: AUS',
+    tastenAn: 'Tasten: AN',
+    tastenAus: 'Tasten: AUS',
+    darkMode: 'Dark Mode',
+    lightMode: 'Light Mode',
+    home: '⌂ Home',
+    ansichtCad: 'Ansicht: CAD',
+    ansichtRender: 'Ansicht: Render',
+    druecken: 'Drücken',
+    loslassen: 'Loslassen',
+    dalleBadge: 'Entwickelt von <strong>DALLE.</strong>',
+    inspiriert: 'Inspiriert von <strong>NANOHUMANO LABS</strong>',
+    lizenz: 'Nur für den privaten 3D-Druck · Das Veröffentlichen oder Hochladen generierter Modelle ist nicht gestattet.',
+    basisBtn: 'Basis (STL)',
+    tastenBtn: 'Tasten (STL)',
+    woerter: {
+      'Reihen': 'Reihen',
+      'Rows': 'Reihen',
+      'Tasten pro Reihe': 'Tasten pro Reihe',
+      'Keys per row': 'Tasten pro Reihe',
+      'Abrundung': 'Abrundung',
+      'Corner radius': 'Abrundung',
+      'Basis-Höhe': 'Basis-Höhe',
+      'Base height': 'Basis-Höhe',
+      'Schlüsselanhänger-Öse': 'Schlüsselanhänger-Öse',
+      'Keychain loop': 'Schlüsselanhänger-Öse',
+      'Basis-Farbe': 'Basis-Farbe',
+      'Base color': 'Basis-Farbe',
+      'Tasten-Farbe': 'Tasten-Farbe',
+      'Keycap color': 'Tasten-Farbe'
+    }
+  },
+  en: {
+    spracheBtn: '🌐 DE',
+    basisAn: 'Base: ON',
+    basisAus: 'Base: OFF',
+    tastenAn: 'Keys: ON',
+    tastenAus: 'Keys: OFF',
+    darkMode: 'Dark Mode',
+    lightMode: 'Light Mode',
+    home: '⌂ Home',
+    ansichtCad: 'View: CAD',
+    ansichtRender: 'View: Render',
+    druecken: 'Press',
+    loslassen: 'Release',
+    dalleBadge: 'Developed by <strong>DALLE.</strong>',
+    inspiriert: 'Inspired by <strong>NANOHUMANO LABS</strong>',
+    lizenz: 'For private 3D printing only · Publishing or uploading generated models is not permitted.',
+    basisBtn: 'Base (STL)',
+    tastenBtn: 'Keys (STL)',
+    woerter: {
+      'Reihen': 'Rows',
+      'Rows': 'Rows',
+      'Tasten pro Reihe': 'Keys per row',
+      'Keys per row': 'Keys per row',
+      'Abrundung': 'Corner radius',
+      'Corner radius': 'Corner radius',
+      'Basis-Höhe': 'Base height',
+      'Base height': 'Base height',
+      'Schlüsselanhänger-Öse': 'Keychain loop',
+      'Keychain loop': 'Keychain loop',
+      'Basis-Farbe': 'Base color',
+      'Base color': 'Base color',
+      'Tasten-Farbe': 'Keycap color',
+      'Keycap color': 'Keycap color'
+    }
+  }
+};
+
 function wendeSpracheAn() {
   const t = texte[aktuelleSprache];
   document.documentElement.lang = aktuelleSprache;
-  document.getElementById('btnSprache').textContent = t.spracheBtn;
-  document.getElementById('btnBasis').textContent = basisSichtbar ? t.basisAn : t.basisAus;
-  document.getElementById('btnTasten').textContent = tastenSichtbar ? t.tastenAn : t.tastenAus;
-  document.getElementById('btnModus').textContent = document.body.classList.contains('hell') ? t.darkMode : t.lightMode;
-  document.getElementById('btnHome').textContent = t.home;
-  document.getElementById('btnRender').textContent = renderAnsicht ? t.ansichtRender : t.ansichtCad;
+
+  const btnSprache = document.getElementById('btnSprache');
+  if (btnSprache) btnSprache.textContent = t.spracheBtn;
+
+  const btnBasis = document.getElementById('btnBasis');
+  if (btnBasis) btnBasis.textContent = btnBasis.classList.contains('aktiv') ? t.basisAn : t.basisAus;
+
+  const btnTasten = document.getElementById('btnTasten');
+  if (btnTasten) btnTasten.textContent = btnTasten.classList.contains('aktiv') ? t.tastenAn : t.tastenAus;
+
+  const btnModus = document.getElementById('btnModus');
+  if (btnModus) btnModus.textContent = document.body.classList.contains('hell') ? t.darkMode : t.lightMode;
+
+  const btnHome = document.getElementById('btnHome');
+  if (btnHome) btnHome.textContent = t.home;
+
+  const btnRender = document.getElementById('btnRender');
+  if (btnRender) {
+    const istRender = btnRender.textContent.includes('Render');
+    btnRender.textContent = istRender ? t.ansichtRender : t.ansichtCad;
+  }
+
   const btnDruecken = document.getElementById('btnDruecken');
   if (btnDruecken) btnDruecken.textContent = t.druecken;
-  document.querySelector('#dalleBadge span').innerHTML = t.dalleBadge;
-  document.querySelector('#inspiriertHinweis span').innerHTML = t.inspiriert;
-  document.getElementById('lizenzHinweis').textContent = t.lizenz;
-  document.getElementById('btnExportBasis').textContent = t.basisBtn;
-  document.getElementById('btnExportTasten').textContent = t.tastenBtn;
 
-  Object.entries(t.labels).forEach(([id, text]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const label = el.closest('label') || document.querySelector(`label[for="${id}"]`) || el.parentElement;
-    if (label) {
-      for (const node of label.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
-          node.textContent = text + ' ';
-          break;
+  const dalleSpan = document.querySelector('#dalleBadge span');
+  if (dalleSpan) dalleSpan.innerHTML = t.dalleBadge;
+
+  const inspSpan = document.querySelector('#inspiriertHinweis span');
+  if (inspSpan) inspSpan.innerHTML = t.inspiriert;
+
+  const lizenz = document.getElementById('lizenzHinweis');
+  if (lizenz) lizenz.textContent = t.lizenz;
+
+  const expBasis = document.getElementById('btnExportBasis');
+  if (expBasis) expBasis.textContent = t.basisBtn;
+
+  const expTasten = document.getElementById('btnExportTasten');
+  if (expTasten) expTasten.textContent = t.tastenBtn;
+
+  document.querySelectorAll('#menue label, #menue span, #menue h2, #menue h3, #menue p').forEach(el => {
+    for (const node of el.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        let txt = node.textContent;
+        for (const [alt, neu] of Object.entries(t.woerter)) {
+          if (txt.includes(alt)) {
+            txt = txt.replace(alt, neu);
+            break;
+          }
         }
+        node.textContent = txt;
       }
     }
   });
 }
 
-document.getElementById('btnSprache').addEventListener('click', () => {
-  aktuelleSprache = aktuelleSprache === 'de' ? 'en' : 'de';
-  wendeSpracheAn();
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'btnSprache') {
+    aktuelleSprache = aktuelleSprache === 'de' ? 'en' : 'de';
+    wendeSpracheAn();
+  } else if (e.target && ['btnBasis', 'btnTasten', 'btnModus', 'btnRender'].includes(e.target.id)) {
+    setTimeout(wendeSpracheAn, 0);
+  }
 });
-
-['btnBasis', 'btnTasten', 'btnModus', 'btnRender'].forEach(id => {
-  const btn = document.getElementById(id);
-  if (btn) btn.addEventListener('click', () => setTimeout(wendeSpracheAn, 0));
-});
-
-wendeSpracheAn();
